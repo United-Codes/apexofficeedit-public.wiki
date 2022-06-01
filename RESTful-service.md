@@ -32,7 +32,7 @@ When the end-user clicks on a new document icon and then selects a document type
 
 ![](https://raw.githubusercontent.com/United-Codes/apexofficeedit-public/main/images/docs/REST_UI_creating_a_new_document_aoe_panel.png)
 
-### **Source**
+Source
 
 The PL/SQL code defined in the procedure _AOE\_REST.rest\_create\_blank_ creates a blank BLOB of the given type and inserts it into the table defined in the plug-in attributes (table _AOE\_FILES\_DEFAULT_ is used when the plug-in region attribute _Settings \\ Use Custom Table_ is not checked).
 
@@ -63,7 +63,7 @@ exception
 end;
 ```
 
-### Defined parameters
+**Defined parameters**
 
 | **Name** | **Bind Variable** | **Source Type** | **Access Method** | **Data Type** |
 | --- | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ The REST handler is called when
 *   on the plug-in demand to fetch meta-data of loaded document.
     
 
-### Source
+**Source**
 
 ```sql
 declare
@@ -126,7 +126,7 @@ exception
 end;
 ```
 
-### Defined parameters
+**Defined parameters**
 
 | **Name** | **Bind Variable** | **Source Type** | **Access Method** | **Data Type** |
 | --- | --- | --- | --- | --- |
@@ -153,7 +153,7 @@ end;
 
 The REST handler is requested after **getting document meta-data** is successful (HTTP status code 200) and it does return document contents to AOE server-side which is then displayed within the AOE editor.
 
-### Source
+**Source**
 
 ```sql
 declare
@@ -188,7 +188,7 @@ exception
 end;
 ```
 
-### Defined parameters
+**Defined parameters**
 
 | **Name** | **Bind Variable** | **Source Type** | **Access Method** | **Data Type** |
 | --- | --- | --- | --- | --- |
@@ -215,7 +215,7 @@ end;
 
 TBD
 
-### Source
+**Source**
 
 ```sql
 declare
@@ -252,7 +252,7 @@ exception
 end;
 ```
 
-### Defined parameters
+**Defined parameters**
 
 | **Name** | **Bind Variable** | **Source Type** | **Access Method** | **Data Type** |
 | --- | --- | --- | --- | --- |
@@ -283,7 +283,7 @@ end;
 
 TBD
 
-### Source
+**Source**
 
 ```
 declare
@@ -319,7 +319,7 @@ exception
 end;
 ```
 
-### Defined parameters
+**Defined parameters**
 
 | **Name** | **Bind Variable** | **Source Type** | **Access Method** | **Data Type** |
 | --- | --- | --- | --- | --- |
@@ -341,7 +341,11 @@ end;
 
 ## Creating a new document
 
-### Invalid access token
+TBD
+
+**Invalid access token**
+
+***
 
 The error is raised when:
 
@@ -350,7 +354,11 @@ The error is raised when:
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_creating_doc_access_token_invalid.png?raw=true)
 
-### Unexpected PL/SQL Error
+
+
+**Unexpected PL/SQL Error**
+
+***
 
 The error is raised when unhandled PL/SQL error is raised for example:
 
@@ -373,7 +381,11 @@ When the plug-in catches error while fetching document meta-data, the end-user c
     
 *   close error message in order to display AOE server message but he won’t be able to interact with the plug-in any longer and refreshing a page is required.
 
-### Invalid access token
+
+
+**Invalid access token**
+
+***
 
 The error is raised when the plug-in REST handler catches regarding access token:
 
@@ -382,7 +394,11 @@ The error is raised when the plug-in REST handler catches regarding access token
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_get_meta_data_inalid_access_token.png?raw=true)
 
-### Requested document not found
+
+
+**Requested document not found**
+
+***
 
 The error is raised when the plug-in REST handler catches error **no\_data\_found** for valid plug-in configuration.
 
@@ -390,7 +406,11 @@ When debugging this error it’s advised to check the plug-in configuration (pri
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_get_meta_data_doc_404.png?raw=true)
 
-### Invalid plug-in configuration
+
+
+**Invalid plug-in configuration**
+
+***
 
 The error is raised when the plug-in REST handler catches error other than no data found error.
 
@@ -398,13 +418,21 @@ This error might occur when the end-user is redirected to the page with valid do
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_get_meta_data_plug_cfg_invalid.png?raw=true)
 
-### Document type is not allowed
+
+
+**Document type is not allowed**
+
+***
 
 The error is raised when the plug-in REST handler catches error regarding document MIME-type. The plug-in configuration excludes document types to be loaded, but the current APEX Session State (the plug-in primary key(s) value(s)) points to prohibited document type.
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_get_meta_data_doc_type_not_allowed.png?raw=true)
 
-### User permission to read a document
+
+
+**User permission to read a document**
+
+***
 
 The error is raised when the plug-in REST handler catches error regarding the end-user permission to load particular document.
 
@@ -412,7 +440,11 @@ The end-user permission to read document can be set in page designer level using
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_get_meta_data_doc_perm.png?raw=true)
 
-### Unexpected PL/SQL Error
+
+
+**Unexpected PL/SQL Error**
+
+***
 
 The error is raised when the plug-in REST handler catches unhandled PL/SQL error.
 
@@ -428,7 +460,11 @@ When the plug-in catches error while fetching document meta-data, the end-user c
     
 *   close error message in order to display AOE server message but he won’t be able to interact with the plug-in any longer and refreshing a page is required.
 
-### Invalid access token
+
+
+**Invalid access token**
+
+***
 
 The error is raised when the plug-in REST handler catches regarding access token:
 
@@ -437,7 +473,11 @@ The error is raised when the plug-in REST handler catches regarding access token
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_get_blob_invalid_access_token.png?raw=true)
 
-### Unexpected PL/SQL Error
+
+
+**Unexpected PL/SQL Error**
+
+***
 
 The error is raised when the plug-in REST handler catches unhandled error, for example:
 
@@ -453,7 +493,11 @@ When the plug-in catches error while fetching document meta-data, the end-user c
 
 *   close error message in order to get back to the APEX Office Edit editor
 
-### Invalid access token
+
+
+**Invalid access token**
+
+***
 
 The error is raised when the plug-in REST handler catches regarding access token:
 
@@ -462,13 +506,21 @@ The error is raised when the plug-in REST handler catches regarding access token
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_update_invalid_access_token.png?raw=true)
 
-### Malformed update time
+
+
+**Malformed update time**
+
+***
 
 The error is raised when AOE server performs request to REST handler with invalid last update time.
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_update_update_time.png?raw=true)
 
-### Unexpected PL/SQL Error
+
+
+**Unexpected PL/SQL Error**
+
+***
 
 The error is raised when the plug-in REST handler catches unhandled error, for example:
 
@@ -484,7 +536,11 @@ When the plug-in catches error while fetching document meta-data, the end-user c
 
 *   close error message in order to get back to the APEX Office Edit editor
 
-### Invalid access token
+
+
+**Invalid access token**
+
+***
 
 The error is raised when the plug-in REST handler catches regarding access token:
 
@@ -493,25 +549,41 @@ The error is raised when the plug-in REST handler catches regarding access token
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_saveas_invalid_access_token.png?raw=true)
 
-### Malformed request header (PUT_RELATIVE)
+
+
+**Malformed request header (PUT_RELATIVE)**
+
+***
 
 The error is raised when AOE server performs invalid request to REST handler. **Contact United Codes in order to further assistance.**
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_saveas_malformed_request_put_relative.png?raw=true)
 
-### Malformed request header (filenames)
+
+
+**Malformed request header (filenames)**
+
+***
 
 The error is raised when AOE server performs invalid request to REST handler. **Contact United Codes in order to further assistance**.
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_saveas_malformed_request_filenames.png?raw=true)
 
-### Malformed request header (missing filename)
+
+
+**Malformed request header (missing filename)**
+
+***
 
 The error is raised when AOE server performs invalid request to REST handler<br><br>Contact United Codes in order to further assistance
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_saveas_malformed_request_missing_filename.png?raw=true)
 
-### Unexpected PL/SQL Error
+
+
+**Unexpected PL/SQL Error**
+
+***
 
 The error is raised when the plug-in REST handler catches unhandled error, for example:
 
