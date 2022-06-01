@@ -102,9 +102,9 @@ The plug-in is delivered with the default ORDS RESTful service module named **AP
 
 ### Item(s) Containing Primary Key(s) Value(s)
 
-| Type         | Required | Dependent on |
-| ------------ | -------- | ------------ |
-| Page Item(s) | Yes      | None         |
+|     Type     | Required | Dependent on |
+| :----------: | :------: | :----------: |
+| Page Item(s) |   Yes    |     None     |
 
 A given APEX page item(s) is (are) used to identify a document to be loaded from default `AOE_FILES_DEFAULT` or custom table.
 
@@ -508,9 +508,9 @@ A column name which type is `VARCHAR2` and is meant to store a document's curren
 
 A column name which type is `VARCHAR2` and is meant to store a document's owner name (APEX user name).
 
-## Additional Meta Data
+# Additional Meta Data
 
-### Has "Initialization JavaScript Code" Attribute
+## Has "Initialization JavaScript Code" Attribute
 
 The attribute value must be anonymous function accepting only one parameter which is JSON object containing all plug-in options rendered from the plug-in package on page load. The function must return this JSON object in order to initialize the plug-in. Specified object properties can be used to customize the plug-in UI and logging in the application debug mode enabled.
 
@@ -531,7 +531,7 @@ function( pOptions ) {
 
 The parameters which can be safely customized are described below:
 
-#### **buttons** `Array`
+### **buttons** `Array`
 
 An `Array` of JSON objects defining custom button to be added to the AOE toolbar. Clicked button triggers **AOE Button Clicked** event. The possibility to add custom buttons is experimental and might be removed or updated. 
 
@@ -566,7 +566,7 @@ function( pOptions ) {
 }
 ```
 
-#### **menuHideItems** `Array`
+### **menuHideItems** `Array`
 
 An `Array` of menu entries IDs. The menu customization works only when the attribute **Menu layout** is set to **Classic**. The list of menu entries is the following:
 
@@ -579,23 +579,23 @@ An `Array` of menu entries IDs. The menu customization works only when the attri
 * menu **Tools** IDs: _tools_
 * menu **Help** IDs: _help, online, keyboard, report, about, last-mod_
 
-#### **hideMenu** `Boolean`
+### **hideMenu** `Boolean`
 
 Flag determining whether the document editor menu is displayed.
 
-#### **hideRuler** `Boolean`
+### **hideRuler** `Boolean`
 
 Flag determining whether the document editor shows ruler.
 
-#### **logPrefixAsStaticId** `Boolean`
+### **logPrefixAsStaticId** `Boolean`
 
 Flag detemining whether the plug-in widget produce JavaScript logs (in application debug mode) using region static ID as the prefix or is using the default prefix. Enabling this property is helpful when debugging multiple instances of the plug-in on same page.
 
-#### **height** `Number`
+### **height** `Number`
 
 The document editor default height in `pixels`.
 
-#### **zoomLevel** `Number`
+### **zoomLevel** `Number`
 
 The list of zoom levels to be used for the is listed below:
 
@@ -620,17 +620,17 @@ The list of zoom levels to be used for the is listed below:
 *   level **19** = **400%**
 *   level **20** = **400%**
 
-## Events
+# Events
 
 The plug-in exposes events that can be bound using APEX dynamic actions. The plug-in events are triggered on the DOM node with the class attribute set to **uc-aoe--widget**.
 
-### AOE Before Update
+## AOE Before Update
 
 The event `ucaoebeforeactionsave` is triggered when the end-user initializes updating the contents of a document using the AOE editor UI (or after performing the **CTRL+S** shortcut).
 
 The event is triggered without any additional data and it serves only an informative purpose indicating AOE starts updating the current document.
 
-### AOE After Update
+## AOE After Update
 
 The event `ucaoeafteractionsave` is triggered when a document is successfully saved by the REST handler updating document contents.
 
@@ -641,13 +641,13 @@ The event is triggered along with the data described in the table below.
 | this.data.**success** | Boolean | Boolean flag indicating if updating document contents was successful |
 | this.data.**msg** | JSON | JSON object containing postMessage `UC_Message` triggering the event |
 
-### AOE Before Save As
+## AOE Before Save As
 
 The event `ucaoebeforeactionsaveas` is triggered when the end-user provides a new filename and after clicking the button **Save as** in the plug-in dialog **Save as a new document**.
 
 The event is triggered without any additional data and it serves only an informative purpose indicating AOE starts saving a document as a new document with a given filename.
 
-### AOE After Save As
+## AOE After Save As
 
 The event `ucaoeafteractionsaveas` is triggered when the plug-in REST handler finishes processing the end-user request saving a document as a new file. The event is triggered along with the data described in the table below.
 
@@ -659,7 +659,7 @@ The event `ucaoeafteractionsaveas` is triggered when the plug-in REST handler fi
 
 When saving a document as a new file **is successful** the event is triggered twice. First event is triggered with `this.data.reloaded` set to `false` and second event is triggered with `this.data.reloaded` set to `true` when AOE finishes loading a new document.
 
-### AOE Button Clicked
+## AOE Button Clicked
 
 The event `ucaoebuttonclicked` is triggered when a custom button is clicked by the end-user.
 
@@ -677,7 +677,7 @@ The event is triggered along with the data described in the table below.
 | this.data.document.**pksColumns** | String | The column(s) name(s) defined as primary key(s)<br><br>*   When attribute **Settings \\ Custom table** is not checked → the value is **ID**<br>    <br>*   When attribute **Settings \\ Custom table** is checked → the value of the plug-in region attribute **Item(s) Containing Primary Key(s) Value(s)** |
 | this.data.document.**pksValues** | String | The current value(s) of primary key(s)<br><br>*   When attribute **Settings \\ Custom table** is not checked → the value stored in APEX Session State for item defined in the plug-in region attribute **Item Containing Primary Key Value**<br>    <br>*   When attribute **Settings \\ Custom table** is checked → the value stored in APEX Session State for item defined in the plug-in region attribute **Item(s) Containing Primary Key(s) Value(s)** |
 
-### AOE Document Loaded
+## AOE Document Loaded
 
 The event `ucaoedocumentloaded` is triggered every time a document is successfully loaded into the APEX Office Edit.
 
@@ -693,13 +693,13 @@ The event is triggered along with the data described in the table below.
 | this.data.document.**pksColumns** | String | The column(s) name(s) defined as primary key(s)<br><br>*   When attribute **Settings \\ Custom table** is not checked → the value is **ID**<br>    <br>*   When attribute **Settings \\ Custom table** is checked → the value of the plug-in region attribute **Item(s) Containing Primary Key(s) Value(s)** |
 | this.data.document.**pksValues** | String | The current value(s) of primary key(s)<br><br>*   When attribute **Settings \\ Custom table** is not checked → the value stored in APEX Session State for item defined in the plug-in region attribute **Item Containing Primary Key Value**<br>    <br>*   When attribute **Settings \\ Custom table** is checked → the value stored in APEX Session State for item defined in the plug-in region attribute **Item(s) Containing Primary Key(s) Value(s)** |
 
-### AOE Initialized
+## AOE Initialized
 
 The event `ucaoeinitialized` is triggered as the result of the plug-in initialization process (the plug-in waits for the iframe **ready event** and then waits for postMessage **App\_LoadingStatus**). After receiving **App\_LoadingStatus** postMessage it is safe to assume that APEX Office Edit is initialized and the plug-in triggers the AOE Initialized event.
 
 The event is triggered without any additional data and it serves only an informative purpose indicating AOE editor is ready to be used by the end-user.
 
-### AOE Message
+## AOE Message
 
 The event `ucaoemessage` is triggered each time the plug-in receives the postMessage sent by the APEX Office Edit host server. Messages are used to communicate between AOE hosts with the plug-in implemented in an application.
 
@@ -711,7 +711,7 @@ The event is triggered along with the data described in the table below.
 | this.data.msg.**SendTime** | Number | Timestamp when message is sent (result of browser Date.now()) |
 | this.data.msg.**Values** | JSON | JSON object containing message data. Message data differs depending on message. |
 
-## Translation Messages
+# Translation Messages
 
 The plug-in allows translation of
 
