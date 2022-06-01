@@ -343,9 +343,9 @@ end;
 
 TBD
 
-**Invalid access token**
-
 ***
+
+**Invalid access token**
 
 The error is raised when:
 
@@ -354,11 +354,9 @@ The error is raised when:
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_creating_doc_access_token_invalid.png?raw=true)
 
-
+***
 
 **Unexpected PL/SQL Error**
-
-***
 
 The error is raised when unhandled PL/SQL error is raised for example:
 
@@ -381,11 +379,9 @@ When the plug-in catches error while fetching document meta-data, the end-user c
     
 *   close error message in order to display AOE server message but he won’t be able to interact with the plug-in any longer and refreshing a page is required.
 
-
+***
 
 **Invalid access token**
-
-***
 
 The error is raised when the plug-in REST handler catches regarding access token:
 
@@ -394,11 +390,9 @@ The error is raised when the plug-in REST handler catches regarding access token
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_get_meta_data_inalid_access_token.png?raw=true)
 
-
+***
 
 **Requested document not found**
-
-***
 
 The error is raised when the plug-in REST handler catches error **no\_data\_found** for valid plug-in configuration.
 
@@ -406,11 +400,9 @@ When debugging this error it’s advised to check the plug-in configuration (pri
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_get_meta_data_doc_404.png?raw=true)
 
-
+***
 
 **Invalid plug-in configuration**
-
-***
 
 The error is raised when the plug-in REST handler catches error other than no data found error.
 
@@ -418,11 +410,9 @@ This error might occur when the end-user is redirected to the page with valid do
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/REST_error_get_meta_data_plug_cfg_invalid.png?raw=true)
 
-
+***
 
 **Document type is not allowed**
-
-***
 
 The error is raised when the plug-in REST handler catches error regarding document MIME-type. The plug-in configuration excludes document types to be loaded, but the current APEX Session State (the plug-in primary key(s) value(s)) points to prohibited document type.
 
