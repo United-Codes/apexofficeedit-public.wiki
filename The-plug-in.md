@@ -22,7 +22,7 @@ All attributes available as **Component Settings** are listed and described belo
 ### Server-Side URL
 
 | Type | Required | Dependent on |
-| ---- | -------- | ------------ |
+| :--- | :------- | :----------- |
 | Text | Yes      | None         |
 
 Specify the URL under which the plug-in server-side files can be accessed. For example the URL `https://www.exmaple-domian.com` will be used to reference server-side file `https://www.exmaple-domian.com/browser/aoe/cool.html`.
@@ -30,7 +30,7 @@ Specify the URL under which the plug-in server-side files can be accessed. For e
 ### URL to RESTful service module
 
 | Type | Required | Dependent on |
-| ---- | -------- | ------------ |
+| :--- | :------- | :----------- |
 | Text | Yes      | None         |
 
 URL to **ORDS RESTful service module** handling the plugin operations **create a new document**, **save changes**, **save document as**, **get document information** and **get document content**. The URL can be copied from **SQL Workshop \ RESTful Services \ Module Definition**.<br><br>The plug-in is delivered with the default ORDS RESTful service module named **APEX OFFice Edit**. When using the plug-in ORDS RESTful service, the URL must include suffix `files/`, for example `http://www.apexrnd.be/ords181/aoe/aoe/files/`.
@@ -38,7 +38,7 @@ URL to **ORDS RESTful service module** handling the plugin operations **create a
 ### Default Document Filename
 
 | Type | Required | Dependent on |
-| ---- | -------- | ------------ |
+| :--- | :------- | :----------- |
 | Text | Yes      | None         |
 
 The default name of a file when a new document is created. 
@@ -50,7 +50,7 @@ All attributes available in **Page Designer** are listed and described below.
 ### Allowed File Types
 
 | Type     | Required | Dependent on |
-| -------- | -------- | ------------ |
+| :------- | :------- | :----------- |
 | Checkbox | Yes      | None         |
 
 Use the following document types to restrict what document types can be created and opened by the end-user.
@@ -67,7 +67,7 @@ Available options:<br>
 ### Settings
 
 | Type     | Required | Dependent on |
-| -------- | -------- | ------------ |
+| :------- | :------- | :----------- |
 | Checkbox | No       | None         |
 
 Use the following options to set the plug-in configuration
@@ -75,7 +75,7 @@ Use the following options to set the plug-in configuration
 Available options:
 
 | Option                      | Description                                                  |
-| --------------------------- | ------------------------------------------------------------ |
+| :-------------------------- | :----------------------------------------------------------- |
 | Override Component Settings | When selected, components settings **Form action** and **REST URL** can be overriden on the region level |
 | Use Custom Table            | When selected, a custom table storing a document can be defined on the region level. Otherwise **AOE\_FILES\_DEFAULT** table is used. Learn more in DB Objects. |
 | Disable printing            | When selected, the end-user can't print the document using browser print functionality - the editor print button is not displayed. Printing is only possible when an APEX application implementing the plug-in, and the plug-in server-side files are accessible within the same domain. Otherwise, printing is not possible - clicking the print button raises a cross-origin JavaScript error. |
@@ -83,7 +83,7 @@ Available options:
 ### Server-Side URL
 
 | Type | Required | Dependent on                                          |
-| ---- | -------- | ----------------------------------------------------- |
+| :--- | :------- | :---------------------------------------------------- |
 | Text | Yes      | Settings \ Override Component Settings **is checked** |
 
 Specify the URL under which the plug-in server-side files can be accessed. For example the URL `https://www.exmaple-domian.com` will be used to reference server-side file `https://www.exmaple-domian.com/browser/aoe/cool.html`.
@@ -91,7 +91,7 @@ Specify the URL under which the plug-in server-side files can be accessed. For e
 ### URL to RESTful service module
 
 | Type | Required | Dependent on                                          |
-| ---- | -------- | ----------------------------------------------------- |
+| :--- | :------- | :---------------------------------------------------- |
 | Text | Yes      | Settings \ Override Component Settings **is checked** |
 
 URL to **ORDS RESTful service module** handling the plugin operations **create a new document**, **save changes**, **save document as**, **get document information** and **get document content**. The URL can be copied from **SQL Workshop \ RESTful Services \ Module Definition**. 
@@ -100,9 +100,9 @@ The plug-in is delivered with the default ORDS RESTful service module named **AP
 
 ### Item(s) Containing Primary Key(s) Value(s)
 
-|     Type     | Required | Dependent on |
-| :----------: | :------: | :----------: |
-| Page Item(s) |   Yes    |     None     |
+| Type         | Required | Dependent on |
+| :----------- | :------- | :----------- |
+| Page Item(s) | Yes      | None         |
 
 A given APEX page item(s) is (are) used to identify a document to be loaded from default `AOE_FILES_DEFAULT` or custom table.
 
@@ -117,22 +117,20 @@ Enter comma-delimited page items containing primary keys values of a document to
 ### Menu layout
 
 | Type        | Required | Dependent on |
-| ----------- | -------- | ------------ |
+| :---------- | :------- | :----------- |
 | Select list | Yes      | None         |
 
-Select the layout of the editor menu to be used.
+Select the layout of the editor menu to be used, available options are the following:
 
-Available options:
-
-| Option       | Description                                                  |      |
-| ------------ | ------------------------------------------------------------ | ---- |
-| Classic      | Old-fashioned drop-down menu layout is used to render the editor menu. Hiding menu entries is **possible**. The menu customization can be done using the plug-in attribute **JavaScript Initialization Code**. See help text for the attribute to learn more. |      |
-| Notebook Bar | Menu layout is modern and user-friendly, menu entries are using icons. Hiding menu entries is **not possible**. |      |
+| Option       | Description                                                  |
+| :----------- | :----------------------------------------------------------- |
+| Classic      | Old-fashioned drop-down menu layout is used to render the editor menu. Hiding menu entries is **possible**. The menu customization can be done using the plug-in attribute **JavaScript Initialization Code**. See help text for the attribute to learn more. |
+| Notebook Bar | Menu layout is modern and user-friendly, menu entries are using icons. Hiding menu entries is **not possible**. |
 
 ### Document Permissions
 
 | Type        | Required | Dependent on |
-| ----------- | -------- | ------------ |
+| :---------- | :------- | :----------- |
 | Select list | Yes      | None         |
 
 Available options:
@@ -140,16 +138,12 @@ Available options:
 * Everyone can read and edit
 * Only author can read and edit
 * Everyone can read but author can edit
-* Custom function returning document permissions
-
-**Custom function returning document permissions**
-
-When selected, the PL/SQL function is used to return document permission. See the attribute **Function Returning Document Permissions** for more details.
+* Custom function returning document permissions - when selected, the PL/SQL function is used to return document permission. See the attribute **Function Returning Document Permissions** for more details.
 
 ### Function Returning Document Permissions
 
 | Type | Required | Dependent on                                                 |
-| ---- | -------- | ------------------------------------------------------------ |
+| :--- | :------- | :----------------------------------------------------------- |
 | Text | Yes      | Document Permissions \ Custom function returning document permissions **is selected** |
 
 Specify PL/SQL function name returning document permission for the end-user and document ID(s). The given function must be:
@@ -160,7 +154,7 @@ Specify PL/SQL function name returning document permission for the end-user and 
 
 The function specification is the following:
 
-```plsql
+```sql
 function function_name(
   p_application_id in number,
   p_page_id        in number,
@@ -171,7 +165,7 @@ function function_name(
 ```
 
 | **Parameter**      | **Type** | **Description**                                              |
-| ------------------ | -------- | ------------------------------------------------------------ |
+| :----------------- | :------- | :----------------------------------------------------------- |
 | p\_application\_id | NUMBER   | An application ID in which the plug-in is run                |
 | p\_page\_id        | NUMBER   | An application page ID in which the plug-in is run           |
 | p\_session\_id     | NUMBER   | An application session ID in which the plug-in is currently run |
@@ -199,7 +193,7 @@ Allowed values are **0** and **1**, where
 ### On Document Read Callback
 
 | Type | Required | Dependent on |
-| ---- | -------- | ------------ |
+| :--- | :------- | :----------- |
 | Text | No       | None         |
 
 Enter PL/SQL procedure name to be executed after a document content is successfuly read and loaded by the plug-in RESTful service module. The given procedure must be:
@@ -209,7 +203,7 @@ Enter PL/SQL procedure name to be executed after a document content is successfu
 
 The procedure specification is the following:
 
-```plsql
+```sql
 procedure procedure_name(
   p_application_id        in number,
   p_page_id               in number,
@@ -226,7 +220,7 @@ procedure procedure_name(
 ```
 
 | **Parameter**               | **Type**  | **Description**                                              |
-| --------------------------- | --------- | ------------------------------------------------------------ |
+| :-------------------------- | :-------- | :----------------------------------------------------------- |
 | p\_application\_id          | NUMBER    | An application ID in which the plug-in is run                |
 | p\_page\_id                 | NUMBER    | An application page ID in which the plug-in is run           |
 | p\_session\_id              | NUMBER    | An application session ID in which the plug-in is currently run |
@@ -242,7 +236,7 @@ procedure procedure_name(
 ### On Document Create Callback
 
 | Type | Required | Dependent on |
-| ---- | -------- | ------------ |
+| :--- | :------- | :----------- |
 | Text | No       | None         |
 
 Enter PL/SQL procedure name to be executed after a new document is inserted into the default or custom table. The given procedure must be:
@@ -252,7 +246,7 @@ Enter PL/SQL procedure name to be executed after a new document is inserted into
 
 The procedure specification is the following:
 
-```plsql
+```sql
 procedure procedure_name(
   p_application_id        in number,
   p_page_id               in number,
@@ -269,7 +263,7 @@ procedure procedure_name(
 ```
 
 | **Parameter**               | **Type**  | **Description**                                              |
-| --------------------------- | --------- | ------------------------------------------------------------ |
+| :-------------------------- | :-------- | :----------------------------------------------------------- |
 | p\_application\_id          | NUMBER    | An application ID in which the plug-in is run                |
 | p\_page\_id                 | NUMBER    | An application page ID in which the plug-in is run           |
 | p\_session\_id              | NUMBER    | An application session ID in which the plug-in is currently run |
@@ -285,7 +279,7 @@ procedure procedure_name(
 ### On Document Update Callback
 
 | Type | Required | Dependent on |
-| ---- | -------- | ------------ |
+| :--- | :------- | :----------- |
 | Text | No       | None         |
 
 Enter PL/SQL procedure name to be executed after a document is successfully **updated** or **saved as a new file**. The given procedure must be:
@@ -295,7 +289,7 @@ Enter PL/SQL procedure name to be executed after a document is successfully **up
 
 The procedure specification is the following:
 
-```plsql
+```sql
 procedure procedure_name(
   p_application_id                in number,
   p_page_id                       in number,
@@ -307,7 +301,7 @@ procedure procedure_name(
 ```
 
 | **Parameter**      | **Type** | **Description**                                              |
-| ------------------ | -------- | ------------------------------------------------------------ |
+| :----------------- | :------- | :----------------------------------------------------------- |
 | p\_application\_id | NUMBER   | An application ID in which the plug-in is implemented        |
 | p\_page\_id        | NUMBER   | An application page ID in which the plug-in is implemented   |
 | p\_session\_id     | NUMBER   | An application session ID in which the end-user uses the plug-in |
@@ -318,7 +312,7 @@ procedure procedure_name(
 ### Function Returning a New Primary Key(s)
 
 | Type | Required | Dependent on                               |
-| ---- | -------- | ------------------------------------------ |
+| :--- | :------- | :----------------------------------------- |
 | Text | No       | Settings \ Use Custom Table **is checked** |
 
 Specify PL/SQL function name returning a new primary key(s) value(s) used in the insert statement of a new document. Primary keys values must be returned and comma-delimited in the same order as given columns in the attribute **Document Primary Key(s) Column(s)**.
@@ -340,7 +334,7 @@ function callback_session_get_pks(
 ```
 
 | **Parameter**    | **Type** | **Description**                                       |
-| ---------------- | -------- | ----------------------------------------------------- |
+| :--------------- | :------- | :---------------------------------------------------- |
 | p\_access\_token | VARCHAR2 | An application ID in which the plug-in is implemented |
 
 When the plug-in uses a custom table implementing two primary keys **ID** and **ID2**, the function should return the value **"X,Y"** where:
@@ -349,7 +343,7 @@ When the plug-in uses a custom table implementing two primary keys **ID** and **
 
 *   **Y** is a new value for column **ID2**
 
-```plsql
+```sql
 function example_function(
   p_access_token in varchar2
 ) return varchar2
@@ -367,7 +361,7 @@ end;
 
 The plug-in access token type is defined as:
 
-```plsql
+```sql
 TYPE t_wopi_access_token IS RECORD ( 
   file_id                         varchar2(4000), 
   session_id                      number,
@@ -401,35 +395,35 @@ TYPE t_wopi_access_token IS RECORD (
 
 The plug-in access token properties are described as in the table below.
 
-| **Property**                | **Type**         | **Description**                                              |
-| --------------------------- | ---------------- | ------------------------------------------------------------ |
-| file\_id                    | `VARCHAR2(4000)` | The current value of primary key(s) value(s).<br /><br />**When attribute Settings \\ Custom table is not checked**  <br />the current APEX Session State of page item defined in the plug-in attribute **Item Containing Primary Key Value**<br>    <br>**When attribute Settings \\ Custom table is checked<br />**the current APEX Session State of page item(s) defined in the plug-in attribute **Item(s) Containing Primary Key(s) Value(s)** |
-| session\_id                 | `NUMBER`         | The current APEX Session ID from which the REST request was made |
-| application\_id             | `NUMBER`         | The current APEX application ID from which the REST request was made |
-| page\_id                    | `NUMBER`         | The current APEX application page ID from which the REST request was made |
-| user\_id                    | `VARCHAR2(4000)` | The current APEX user by whom the REST request was initialized |
-| rest\_url                   | `VARCHAR2(4000)` | The current URL to REST handler that was used to perform a REST call |
-| valid\_till                 | `DATE`           | Time for which the access token is valid                     |
-| requesting\_host            | `VARCHAR2(50)`   | The URL to the host from which the REST request was made     |
-| table\_schema               | `VARCHAR2(100)`  | The schema in which a document is stored<br><br>**When attribute Settings \\ Custom table is not checked <br />**the current schema returned from `#OWNER#` substitution string<br><br />**When attribute Settings \\ Custom table is checked <br />**the value of the plug-in region attribute **Schema** |
-| table\_name                 | `VARCHAR2(100)`  | The table name in which a document is stored<br><br>**When attribute Settings \\ Custom table is not checked** <br />the value is `AOE\_FILES\_DEFAULT`<br>    <br>**When attribute Settings \\ Custom table is checked** <br />the value of the plug-in region attribute **Table Name** |
-| table\_column\_blob         | `VARCHAR2(100)`  | The column name in which a document contents is stored<br><br>**When attribute Settings \\ Custom table is not checked** <br />the value is always `CONTENT`<br><br />**When attribute Settings \\ Custom table is checked <br />**the value of the plug-in region attribute **Document File Content Column** |
-| table\_column\_filename     | `VARCHAR2(100)`  | The column name in which a document filename is stored<br><br/>**When attribute Settings \\ Custom table is not checked** <br />the value is always `FILENAME`<br/>    <br/>**When attribute Settings \\ Custom table is checked <br />**the value of the plug-in region attribute **Document Filename Column** |
-| table\_column\_mimetype     | `VARCHAR2(100)`  | The column name in which a document MIME-type is stored<br><br>**When attribute Settings \\ Custom table is not checked <br />**the value is always `MIME_TYPE`<br/>    <br>**When attribute Settings \\ Custom table is checked**<br />the value of the plug-in region attribute **Document MIME Type Column** |
-| table\_column\_last\_update | `VARCHAR2(100)`  | The column name in which a document last update time is stored<br><br>**When attribute Settings \\ Custom table is not checked**<br />the value is always `LAST_UPDATE_DATE`<br/>    <br>**When attribute Settings \\ Custom table is checked** <br />the value of the plug-in region attribute **Document Last Update Column** |
-| table\_column\_owner        | `VARCHAR2(100)`  | The column name in which a document owner name is stored<br><br>**When attribute Settings \\ Custom table is not checked**<br />the value is always `BLOB_OWNER`<br/>    <br>**When attribute Settings \\ Custom table is checked**<br />the value of the plug-in region attribute **Document Owner Column** |
-| table\_column\_version      | `VARCHAR2(100)`  | The column name in which a document version is stored<br><br>**When attribute Settings \\ Custom table is not checked<br />**the value is always `VERSION`<br/>    <br>**When attribute Settings \\ Custom table is checked<br />**the value of the plug-in region attribute **Document Version Column** |
-| table\_pks\_names           | `VARCHAR2(100)`  | The column(s) name(s) defined as primary key(s)<br><br>**When attribute Settings \\ Custom table is not checked** <br />the value is always `ID`<br/>    <br>**When attribute Settings \\ Custom table is checked**<br />the value of the plug-in region attribute **Primary Key(s) Column(s)** |
-| table\_pks\_values          | `VARCHAR2(100)`  | The current value(s) of primary key(s) defined by the region plug-in attribute **Item(s) Containing Primary Key(s) Value(s)** |
-| readonly                    | `NUMBER`         | When set to `1`  then a region implementing the plug-in is in read-only mode<br>When set to `0` then a region implementing the plug-in is not it read-only mode |
-| function\_ret\_pks\_values  | `VARCHAR2(100)`  | The function name returning new primary key(s) value(s) for document creation.<br><br>**When attribute Settings \\ Custom table is not checked**<br />the value always `NULL`<br>    <br>**When attribute Settings \\ Custom table is checked**<br />the value of the plug-in region attribute **Function Returning a New Primary Key(s)** |
-| plug\_attr\_settings        | `VARCHAR2(100)`  | The value of the plug-in region attribute **Settings**       |
-| function\_file\_perm        | `VARCHAR2(100)`  | The function name returning new primary key(s) value(s) for document creation.<br><br>**When attribute Settings \\ Custom table is not checked**<br /> the value is always `NULL`<br>    <br>**When attribute Settings \\ Custom table is checked**<br />the value of the plug-in region attribute **Function Returning a New Primary Key(s)** |
-| procedure\_file\_read       | `VARCHAR2(100)`  | The callback procedure name defined in the plug-in attribute **On Document Read Callback** |
-| procedure\_file\_insert     | `VARCHAR2(100)`  | The callback procedure name defined in the plug-in attribute **On Document Insert Callback** |
-| procedure\_file\_update     | `VARCHAR2(100)`  | The callback procedure name defined in the plug-in attribute **On Document Update Callback** |
-| document\_perm\_settings    | `VARCHAR2(100)`  | The value of the plug-in region attribute **Document Permissions**. The value can be one of the following:<br><br>*   FUNCTION<br>*   EVERYONE\_CAN\_READ\_AND\_EDIT<br>*   ONLY\_AUTHOR\_CAN\_READ\_AND\_EDIT<br>*   EVERYONE\_CAN\_READ\_AUTHOR\_EDIT |
-| document\_default\_filename | `VARCHAR2(100)`  | The value of the plug-in component setting **Default Document Filename** |
+| **Property**                | **Type**       | **Description**                                              |
+| :-------------------------- | :------------- | :----------------------------------------------------------- |
+| file\_id                    | VARCHAR2(4000) | The current value of primary key(s) value(s).<br /><br />**When attribute Settings \\ Custom table is not checked**  <br />the current APEX Session State of page item defined in the plug-in attribute **Item Containing Primary Key Value**<br>    <br>**When attribute Settings \\ Custom table is checked<br />**the current APEX Session State of page item(s) defined in the plug-in attribute **Item(s) Containing Primary Key(s) Value(s)** |
+| session\_id                 | NUMBER         | The current APEX Session ID from which the REST request was made |
+| application\_id             | NUMBER         | The current APEX application ID from which the REST request was made |
+| page\_id                    | NUMBER         | The current APEX application page ID from which the REST request was made |
+| user\_id                    | VARCHAR2(4000) | The current APEX user by whom the REST request was initialized |
+| rest\_url                   | VARCHAR2(4000) | The current URL to REST handler that was used to perform a REST call |
+| valid\_till                 | DATE           | Time for which the access token is valid                     |
+| requesting\_host            | VARCHAR2(50)   | The URL to the host from which the REST request was made     |
+| table\_schema               | VARCHAR2(100)  | The schema in which a document is stored<br><br>**When attribute Settings \\ Custom table is not checked <br />**the current schema returned from `#OWNER#` substitution string<br><br />**When attribute Settings \\ Custom table is checked <br />**the value of the plug-in region attribute **Schema** |
+| table\_name                 | VARCHAR2(100)  | The table name in which a document is stored<br><br>**When attribute Settings \\ Custom table is not checked** <br />the value is `AOE\_FILES\_DEFAULT`<br>    <br>**When attribute Settings \\ Custom table is checked** <br />the value of the plug-in region attribute **Table Name** |
+| table\_column\_blob         | VARCHAR2(100)  | The column name in which a document contents is stored<br><br>**When attribute Settings \\ Custom table is not checked** <br />the value is always `CONTENT`<br><br />**When attribute Settings \\ Custom table is checked <br />**the value of the plug-in region attribute **Document File Content Column** |
+| table\_column\_filename     | VARCHAR2(100)  | The column name in which a document filename is stored<br><br/>**When attribute Settings \\ Custom table is not checked** <br />the value is always `FILENAME`<br/>    <br/>**When attribute Settings \\ Custom table is checked <br />**the value of the plug-in region attribute **Document Filename Column** |
+| table\_column\_mimetype     | VARCHAR2(100)  | The column name in which a document MIME-type is stored<br><br>**When attribute Settings \\ Custom table is not checked <br />**the value is always `MIME_TYPE`<br/>    <br>**When attribute Settings \\ Custom table is checked**<br />the value of the plug-in region attribute **Document MIME Type Column** |
+| table\_column\_last\_update | VARCHAR2(100)  | The column name in which a document last update time is stored<br><br>**When attribute Settings \\ Custom table is not checked**<br />the value is always `LAST_UPDATE_DATE`<br/>    <br>**When attribute Settings \\ Custom table is checked** <br />the value of the plug-in region attribute **Document Last Update Column** |
+| table\_column\_owner        | VARCHAR2(100)  | The column name in which a document owner name is stored<br><br>**When attribute Settings \\ Custom table is not checked**<br />the value is always `BLOB_OWNER`<br/>    <br>**When attribute Settings \\ Custom table is checked**<br />the value of the plug-in region attribute **Document Owner Column** |
+| table\_column\_version      | VARCHAR2(100)  | The column name in which a document version is stored<br><br>**When attribute Settings \\ Custom table is not checked<br />**the value is always `VERSION`<br/>    <br>**When attribute Settings \\ Custom table is checked<br />**the value of the plug-in region attribute **Document Version Column** |
+| table\_pks\_names           | VARCHAR2(100)  | The column(s) name(s) defined as primary key(s)<br><br>**When attribute Settings \\ Custom table is not checked** <br />the value is always `ID`<br/>    <br>**When attribute Settings \\ Custom table is checked**<br />the value of the plug-in region attribute **Primary Key(s) Column(s)** |
+| table\_pks\_values          | VARCHAR2(100)  | The current value(s) of primary key(s) defined by the region plug-in attribute **Item(s) Containing Primary Key(s) Value(s)** |
+| readonly                    | NUMBER         | When set to `1`  then a region implementing the plug-in is in read-only mode<br>When set to `0` then a region implementing the plug-in is not it read-only mode |
+| function\_ret\_pks\_values  | VARCHAR2(100)  | The function name returning new primary key(s) value(s) for document creation.<br><br>**When attribute Settings \\ Custom table is not checked**<br />the value always `NULL`<br>    <br>**When attribute Settings \\ Custom table is checked**<br />the value of the plug-in region attribute **Function Returning a New Primary Key(s)** |
+| plug\_attr\_settings        | VARCHAR2(100)  | The value of the plug-in region attribute **Settings**       |
+| function\_file\_perm        | VARCHAR2(100)  | The function name returning new primary key(s) value(s) for document creation.<br><br>**When attribute Settings \\ Custom table is not checked**<br /> the value is always `NULL`<br>    <br>**When attribute Settings \\ Custom table is checked**<br />the value of the plug-in region attribute **Function Returning a New Primary Key(s)** |
+| procedure\_file\_read       | VARCHAR2(100)  | The callback procedure name defined in the plug-in attribute **On Document Read Callback** |
+| procedure\_file\_insert     | VARCHAR2(100)  | The callback procedure name defined in the plug-in attribute **On Document Insert Callback** |
+| procedure\_file\_update     | VARCHAR2(100)  | The callback procedure name defined in the plug-in attribute **On Document Update Callback** |
+| document\_perm\_settings    | VARCHAR2(100)  | The value of the plug-in region attribute **Document Permissions**. The value can be one of the following:<br><br>*   FUNCTION<br>*   EVERYONE\_CAN\_READ\_AND\_EDIT<br>*   ONLY\_AUTHOR\_CAN\_READ\_AND\_EDIT<br>*   EVERYONE\_CAN\_READ\_AUTHOR\_EDIT |
+| document\_default\_filename | VARCHAR2(100)  | The value of the plug-in component setting **Default Document Filename** |
 
 ### Table Name
 
@@ -439,13 +433,15 @@ The plug-in access token properties are described as in the table below.
 
 A custom table name in which a document content is stored. A custom table must have (at least) following types of columns:
 
-* `VARCHAR2` - for a document **filename**
-* `VARCHAR2` - for a document **owner name** (APEX username)
-* `VARCHAR2` - for a document **MIME type**
-* `NUMBER` - for a document **primary key**
-* `NUMBER` - for a document **current version**
-* `BLOB` - for a document **content**
-* `TIMESTAMP(6)` - for a document **last modification time**
+| Description                                                  | Type         |
+| :----------------------------------------------------------- | :----------- |
+| Column storing a document **filename**                       | VARCHAR2     |
+| Column storing a document **owner** (an application end-user username) | VARCHAR2     |
+| Column storing a document **MIME-type**                      | VARCHAR2     |
+| Column storing a document **primary key**                    | NUMBER       |
+| Column storing a document the **current version**            | NUMBER       |
+| Column storing a document **content**                        | BLOB         |
+| Column storing a document **last modification time**         | TIMESTAMP(6) |
 
 **Multiple Primary Keys**
 A custom table can use multiple primary keys to identify a document. Comma-delimited columns names must be set using the attribute **Primary Key(s) Column(s)**.
@@ -453,7 +449,7 @@ A custom table can use multiple primary keys to identify a document. Comma-delim
 ### Document Primary Key(s) Column(s)
 
 | Type | Required | Dependent on                               |
-| ---- | -------- | ------------------------------------------ |
+| :--- | :------- | :----------------------------------------- |
 | Text | Yes      | Settings \ Use Custom Table **is checked** |
 
 Comma-delimited columns names used as primary keys for a document.
@@ -461,7 +457,7 @@ Comma-delimited columns names used as primary keys for a document.
 ### Document File Content Column
 
 | Type | Required | Dependent on                               |
-| ---- | -------- | :----------------------------------------- |
+| :--- | :------- | ------------------------------------------ |
 | Text | Yes      | Settings \ Use Custom Table **is checked** |
 
 A column name which type is `BLOB` and is meant to store a document's file contents.
@@ -469,7 +465,7 @@ A column name which type is `BLOB` and is meant to store a document's file conte
 ### Document Filename Column
 
 | Type | Required | Dependent on                               |
-| ---- | -------- | ------------------------------------------ |
+| :--- | :------- | :----------------------------------------- |
 | Text | Yes      | Settings \ Use Custom Table **is checked** |
 
 A column name which type is `VARCHAR2` and is meant to store a document's filename (including the file extension).
@@ -477,7 +473,7 @@ A column name which type is `VARCHAR2` and is meant to store a document's filena
 ### Document MIME Type Column
 
 | Type | Required | Dependent on                               |
-| ---- | -------- | :----------------------------------------- |
+| :--- | :------- | ------------------------------------------ |
 | Text | Yes      | Settings \ Use Custom Table **is checked** |
 
 A column name which type is `VARCHAR2` and is meant to store a document's file MIME type.
@@ -485,7 +481,7 @@ A column name which type is `VARCHAR2` and is meant to store a document's file M
 ### Document Last Update Column
 
 | Type | Required | Dependent on                               |
-| ---- | -------- | :----------------------------------------- |
+| :--- | :------- | ------------------------------------------ |
 | Text | Yes      | Settings \ Use Custom Table **is checked** |
 
 A column name which type is `TIMESTAMP(6)` and is meant to store a document's last modification time.
@@ -493,7 +489,7 @@ A column name which type is `TIMESTAMP(6)` and is meant to store a document's la
 ### Document Version Column
 
 | Type | Required | Dependent on                               |
-| ---- | -------- | :----------------------------------------- |
+| :--- | :------- | ------------------------------------------ |
 | Text | Yes      | Settings \ Use Custom Table **is checked** |
 
 A column name which type is `VARCHAR2` and is meant to store a document's current version.
@@ -501,7 +497,7 @@ A column name which type is `VARCHAR2` and is meant to store a document's curren
 ### Document Owner Column
 
 | Type | Required | Dependent on                               |
-| ---- | -------- | ------------------------------------------ |
+| :--- | :------- | :----------------------------------------- |
 | Text | Yes      | Settings \ Use Custom Table **is checked** |
 
 A column name which type is `VARCHAR2` and is meant to store a document's owner name (APEX user name).
@@ -637,7 +633,7 @@ The event `ucaoeafteractionsave` is triggered when a document is successfully sa
 The event is triggered along with the data described in the table below.
 
 | **Property** | **Type** | **Description** |
-| --- | --- | --- |
+| :-- | :-- | :-- |
 | this.data.**success** | Boolean | Boolean flag indicating if updating document contents was successful |
 | this.data.**msg** | JSON | JSON object containing postMessage `UC_Message` triggering the event |
 
@@ -652,7 +648,7 @@ The event is triggered without any additional data and it serves only an informa
 The event `ucaoeafteractionsaveas` is triggered when the plug-in REST handler finishes processing the end-user request saving a document as a new file. The event is triggered along with the data described in the table below.
 
 | **Property**           | **Type** | **Description**                                              |
-| ---------------------- | -------- | ------------------------------------------------------------ |
+| :--------------------- | :------- | :----------------------------------------------------------- |
 | this.data.**success**  | Boolean  | Boolean flag indicating if saving a document as a new file was successful |
 | this.data.**msg**      | JSON     | JSON object containing postMessage `UC_Message` triggering the event |
 | this.data.**reloaded** | Boolean  | Boolean flad indicating if AOE editor already reloaded the document |
@@ -666,7 +662,7 @@ The event `ucaoebuttonclicked` is triggered when a custom button is clicked by t
 The event is triggered along with the data described in the table below.
 
 | **Property** | **Type** | **Description** |
-| --- | --- | --- |
+| :-- | :-- | :-- |
 | this.data.**buttonId** | String | A button ID given by a developer |
 | this.data.**msg** | JSON | JSON object containing postMessage UC\_Message triggering the event |
 | this.data.**document** | JSON | JSON object containing a loaded document meta-data returned by the plug-in REST handler |
@@ -684,7 +680,7 @@ The event `ucaoedocumentloaded` is triggered every time a document is successful
 The event is triggered along with the data described in the table below.
 
 | **Property** | **Type** | **Description** |
-| --- | --- | --- |
+| :-- | :-- | :-- |
 | this.data.**document** | JSON | JSON object containing a loaded document meta-data returned by the plug-in REST handler |
 | this.data.document.**lastUpdate** | String | The date of a document last update time in format `YYYY-MM-DD HH24:MI:SS` |
 | this.data.document.**size** | Number | A document size in bytes |
@@ -706,7 +702,7 @@ The event `ucaoemessage` is triggered each time the plug-in receives the postMes
 The event is triggered along with the data described in the table below.
 
 | **Property** | **Type** | **Description** |
-| --- | --- | --- |
+| :-- | :-- | :-- |
 | this.data.msg.**MessageId** | String | The unique message ID |
 | this.data.msg.**SendTime** | Number | Time stamp when message is sent (result of browser `Date.now()`) |
 | this.data.msg.**Values** | JSON | JSON object containing message data. Message data differs depending on message. |
@@ -716,7 +712,7 @@ The event is triggered along with the data described in the table below.
 The plug-in allows translation of
 
 | **Name** | **Default Text** |
-| --- | --- |
+| :-- | :-- |
 | UC\_AOE\_DIALOG\_SAVE\_BUTTON\_CANCEL | Cancel |
 | UC\_AOE\_DIALOG\_SAVE\_BUTTON\_SAVE\_AS | Save as |
 | UC\_AOE\_DIALOG\_SAVE\_ITEM\_FILENAME\_LABEL | Filename |
