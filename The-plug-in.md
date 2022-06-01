@@ -461,7 +461,7 @@ Comma-delimited columns names used as primary keys for a document.
 ### Document File Content Column
 
 | Type | Required | Dependent on                               |
-| ---- | -------- | ------------------------------------------ |
+| ---- | -------- | :----------------------------------------- |
 | Text | Yes      | Settings \ Use Custom Table **is checked** |
 
 A column name which type is `BLOB` and is meant to store a document's file contents.
@@ -477,7 +477,7 @@ A column name which type is `VARCHAR2` and is meant to store a document's filena
 ### Document MIME Type Column
 
 | Type | Required | Dependent on                               |
-| ---- | -------- | ------------------------------------------ |
+| ---- | -------- | :----------------------------------------- |
 | Text | Yes      | Settings \ Use Custom Table **is checked** |
 
 A column name which type is `VARCHAR2` and is meant to store a document's file MIME type.
@@ -485,7 +485,7 @@ A column name which type is `VARCHAR2` and is meant to store a document's file M
 ### Document Last Update Column
 
 | Type | Required | Dependent on                               |
-| ---- | -------- | ------------------------------------------ |
+| ---- | -------- | :----------------------------------------- |
 | Text | Yes      | Settings \ Use Custom Table **is checked** |
 
 A column name which type is `TIMESTAMP(6)` and is meant to store a document's last modification time.
@@ -493,7 +493,7 @@ A column name which type is `TIMESTAMP(6)` and is meant to store a document's la
 ### Document Version Column
 
 | Type | Required | Dependent on                               |
-| ---- | -------- | ------------------------------------------ |
+| ---- | -------- | :----------------------------------------- |
 | Text | Yes      | Settings \ Use Custom Table **is checked** |
 
 A column name which type is `VARCHAR2` and is meant to store a document's current version.
@@ -674,8 +674,8 @@ The event is triggered along with the data described in the table below.
 | this.data.document.**size** | Number | A document size in bytes |
 | this.data.document.**filename** | String | A document current filename |
 | this.data.document.**version** | Number | A document current version |
-| this.data.document.**pksColumns** | String | The column(s) name(s) defined as primary key(s)<br><br>*   When attribute **Settings \\ Custom table** is not checked → the value is **ID**<br>    <br>*   When attribute **Settings \\ Custom table** is checked → the value of the plug-in region attribute **Item(s) Containing Primary Key(s) Value(s)** |
-| this.data.document.**pksValues** | String | The current value(s) of primary key(s)<br><br>*   When attribute **Settings \\ Custom table** is not checked → the value stored in APEX Session State for item defined in the plug-in region attribute **Item Containing Primary Key Value**<br>    <br>*   When attribute **Settings \\ Custom table** is checked → the value stored in APEX Session State for item defined in the plug-in region attribute **Item(s) Containing Primary Key(s) Value(s)** |
+| this.data.document.**pksColumns** | String | The column(s) name(s) defined as primary key(s)<br><br>**When attribute Settings \\ Custom table is not checked**<br />the value is always `ID`<br>    <br>**When attribute Settings \\ Custom table is checked**<br />the value of the plug-in region attribute **Item(s) Containing Primary Key(s) Value(s)** |
+| this.data.document.**pksValues** | String | The current value(s) of primary key(s)<br /><br />**When attribute Settings \\ Custom table is not checked**<br />the value stored in APEX Session State for item defined in the plug-in region attribute **Item Containing Primary Key Value**<br>    <br>**When attribute Settings \\ Custom table is checked**<br />the value stored in APEX Session State for item defined in the plug-in region attribute **Item(s) Containing Primary Key(s) Value(s)** |
 
 ## AOE Document Loaded
 
@@ -690,8 +690,8 @@ The event is triggered along with the data described in the table below.
 | this.data.document.**size** | Number | A document size in bytes |
 | this.data.document.**filename** | String | A document current filename |
 | this.data.document.**version** | Number | A document current version |
-| this.data.document.**pksColumns** | String | The column(s) name(s) defined as primary key(s)<br><br>*   When attribute **Settings \\ Custom table** is not checked → the value is **ID**<br>    <br>*   When attribute **Settings \\ Custom table** is checked → the value of the plug-in region attribute **Item(s) Containing Primary Key(s) Value(s)** |
-| this.data.document.**pksValues** | String | The current value(s) of primary key(s)<br><br>*   When attribute **Settings \\ Custom table** is not checked → the value stored in APEX Session State for item defined in the plug-in region attribute **Item Containing Primary Key Value**<br>    <br>*   When attribute **Settings \\ Custom table** is checked → the value stored in APEX Session State for item defined in the plug-in region attribute **Item(s) Containing Primary Key(s) Value(s)** |
+| this.data.document.**pksColumns** | String | The column(s) name(s) defined as primary key(s)<br><br>**When attribute Settings \\ Custom table is not checked**<br />the value is always `ID`<br>    <br>**When attribute Settings \\ Custom table is checked**<br />the value of the plug-in region attribute **Item(s) Containing Primary Key(s) Value(s)** |
+| this.data.document.**pksValues** | String | The current value(s) of primary key(s)<br><br>**When attribute Settings \\ Custom table is not checked**<br />the value stored in APEX Session State for item defined in the plug-in region attribute **Item Containing Primary Key Value**<br>    <br>**When attribute Settings \\ Custom table is checked**<br />the value stored in APEX Session State for item defined in the plug-in region attribute **Item(s) Containing Primary Key(s) Value(s)** |
 
 ## AOE Initialized
 
@@ -708,7 +708,7 @@ The event is triggered along with the data described in the table below.
 | **Property** | **Type** | **Description** |
 | --- | --- | --- |
 | this.data.msg.**MessageId** | String | The unique message ID |
-| this.data.msg.**SendTime** | Number | Timestamp when message is sent (result of browser Date.now()) |
+| this.data.msg.**SendTime** | Number | Time stamp when message is sent (result of browser `Date.now()`) |
 | this.data.msg.**Values** | JSON | JSON object containing message data. Message data differs depending on message. |
 
 # Translation Messages
