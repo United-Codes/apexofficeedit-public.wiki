@@ -532,7 +532,7 @@ An `Array` of JSON objects defining custom button to be added to the AOE toolbar
 A custom button JSON must implement following propaties:
 
 | Property     | Type   | Description                                                  |
-| ------------ | ------ | ------------------------------------------------------------ |
+| :----------- | :----- | :----------------------------------------------------------- |
 | id           | String | An unique button ID used to identify clicked custom button when the plug-in event **AOE Button Clicked** is triggered. |
 | imgurl       | String | An URL to the button SVG icon. _To reference **APEX Office Print** icon use_ `#PLUGIN_PREFIX#aop.svg`. |
 | label        | String | A text to be displayed when custom button is hovered.        |
