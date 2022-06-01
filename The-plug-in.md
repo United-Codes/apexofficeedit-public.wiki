@@ -335,7 +335,7 @@ The given function must be:
 
 The function specification is the following:
 
-```plsql
+```sql
 function callback_session_get_pks(
   p_access_token in varchar2
 ) return varchar2;
@@ -514,7 +514,7 @@ A column name which type is `VARCHAR2` and is meant to store a document's owner 
 
 The attribute value must be anonymous function accepting only one parameter which is JSON object containing all plug-in options rendered from the plug-in package on page load. The function must return this JSON object in order to initialize the plug-in. Specified object properties can be used to customize the plug-in UI and logging in the application debug mode enabled.
 
-```
+```javascript
 function( pOptions ) {
   pOptions.buttons             = [];
   pOptions.menuHideItems       = [];
