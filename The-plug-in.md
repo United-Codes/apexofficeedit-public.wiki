@@ -29,9 +29,6 @@ Specify the URL under which the plug-in server-side files can be accessed. For e
 
 ### URL to RESTful service module
 
-* **Type:** Text
-* **Required:** Yes
-
 | Type | Required | Dependent on |
 | ---- | -------- | ------------ |
 | Text | Yes      | None         |
@@ -40,8 +37,9 @@ URL to **ORDS RESTful service module** handling the plugin operations **create a
 
 ### Default Document Filename
 
-* **Type:** Text
-* **Required:** Yes
+| Type | Required | Dependent on |
+| ---- | -------- | ------------ |
+| Text | Yes      | None         |
 
 The default name of a file when a new document is created. 
 
@@ -537,10 +535,12 @@ An `Array` of JSON objects defining custom button to be added to the AOE toolbar
 
 A custom button JSON must implement following propaties:
 
-* **id** `String` - An unique button ID used to identify clicked custom button when the plug-in event **AOE Button Clicked** is triggered.
-* **imgurl** `String` - An URL to the button SVG icon. _To reference **APEX Office Print** icon use_ `#PLUGIN_PREFIX#aop.svg`.
-* **label** `String` - A text to be displayed when custom button is hovered.
-* **insertBefore** `String` - An existing button ID before which a custom button is added. For example: `save`, `print`. Placing custom button before existing button is supported only when **Menu Layout** is set to **Classic**. Otherwise, custom button is added in the toolbar before menu entries.
+| Property     | Type   | Description                                                  |
+| ------------ | ------ | ------------------------------------------------------------ |
+| id           | String | An unique button ID used to identify clicked custom button when the plug-in event **AOE Button Clicked** is triggered. |
+| imgurl       | String | An URL to the button SVG icon. _To reference **APEX Office Print** icon use_ `#PLUGIN_PREFIX#aop.svg`. |
+| label        | String | A text to be displayed when custom button is hovered.        |
+| insertBefore | String | An existing button ID before which a custom button is added. For example: `save`, `print`. Placing custom button before existing button is supported only when **Menu Layout** is set to **Classic**. Otherwise, custom button is added in the toolbar before menu entries. |
 
 An example implementation might look like the following code:
 
