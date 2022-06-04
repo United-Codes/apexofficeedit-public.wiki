@@ -25,7 +25,7 @@ All attributes available as **Component Settings** are listed and described belo
 | :--- | :------- | :----------- |
 | Text | Yes      | None         |
 
-Specify the URL under which the plug-in server-side files can be accessed. For example the URL `https://www.exmaple-domian.com` will be used to reference server-side file `https://www.exmaple-domian.com/browser/aoe/cool.html`.
+Specify the URL under which the plug-in server-side files can be accessed. For example, the URL `[https://www.exmaple-domian.com](https://www.exmaple-domian.com/)` will be used to reference the server-side file `https://www.exmaple-domian.com/browser/aoe/cool.html`.
 
 ### URL to RESTful service module
 
@@ -33,7 +33,9 @@ Specify the URL under which the plug-in server-side files can be accessed. For e
 | :--- | :------- | :----------- |
 | Text | Yes      | None         |
 
-URL to **ORDS RESTful service module** handling the plugin operations **create a new document**, **save changes**, **save document as**, **get document information** and **get document content**. The URL can be copied from **SQL Workshop \ RESTful Services \ Module Definition**.<br><br>The plug-in is delivered with the default ORDS RESTful service module named **APEX OFFice Edit**. When using the plug-in ORDS RESTful service, the URL must include suffix `files/`, for example `http://www.apexrnd.be/ords181/aoe/aoe/files/`.
+URL to **ORDS RESTful service module** handling the plugin operations **create a new document**, **save changes**, **save document as**, **get document information** and **get document content**. The URL must be copied from **SQL Workshop \ RESTful Services \ Module Definition**.
+
+The plug-in is delivered with the default ORDS RESTful service module named **APEX OFFice Edit**. The URL must include the suffix `files/`, for example, `http://www.apexrnd.be/ords181/aoe/aoe/files/`.
 
 ### Default Document Filename
 
@@ -45,7 +47,7 @@ The default name of a file when a new document is created.
 
 ## Component
 
-All attributes available in **Page Designer** are listed and described below.
+All the plug-in region attributes available in Oracle APEX page designer are listed and described below.
 
 ### Allowed File Types
 
@@ -76,9 +78,9 @@ Available options:
 
 | Option                      | Description                                                  |
 | :-------------------------- | :----------------------------------------------------------- |
-| Override Component Settings | When selected, components settings **Form action** and **REST URL** can be overriden on the region level |
-| Use Custom Table            | When selected, a custom table storing a document can be defined on the region level. Otherwise **AOE\_FILES\_DEFAULT** table is used. Learn more in DB Objects. |
-| Disable printing            | When selected, the end-user can't print the document using browser print functionality - the editor print button is not displayed. Printing is only possible when an APEX application implementing the plug-in, and the plug-in server-side files are accessible within the same domain. Otherwise, printing is not possible - clicking the print button raises a cross-origin JavaScript error. |
+| Override Component Settings | When selected, components settings **Form action** and **REST URL** can be overridden on the region level. |
+| Use Custom Table            | When selected, a custom table storing a document can be defined on the region level. Otherwise **AOE\_FILES\_DEFAULT** table is used. Learn more in **Database Objects**. |
+| Disable printing            | When selected, the end-user can't print the document using browser print functionality - the editor print button is not displayed. Printing is only possible when an APEX application is accessible under the same origin as the plug-in server-side files. Otherwise, printing is not possible - clicking the print button raises a cross-origin JavaScript error. |
 
 ### Server-Side URL
 
@@ -86,7 +88,7 @@ Available options:
 | :--- | :------- | :---------------------------------------------------- |
 | Text | Yes      | Settings \ Override Component Settings **is checked** |
 
-Specify the URL under which the plug-in server-side files can be accessed. For example the URL `https://www.exmaple-domian.com` will be used to reference server-side file `https://www.exmaple-domian.com/browser/aoe/cool.html`.
+Specify the URL under which the plug-in server-side files can be accessed. For example, the URL `[https://www.exmaple-domian.com](https://www.exmaple-domian.com/)` will be used to reference the server-side file `https://www.exmaple-domian.com/browser/aoe/cool.html`.
 
 ### URL to RESTful service module
 
@@ -94,9 +96,9 @@ Specify the URL under which the plug-in server-side files can be accessed. For e
 | :--- | :------- | :---------------------------------------------------- |
 | Text | Yes      | Settings \ Override Component Settings **is checked** |
 
-URL to **ORDS RESTful service module** handling the plugin operations **create a new document**, **save changes**, **save document as**, **get document information** and **get document content**. The URL can be copied from **SQL Workshop \ RESTful Services \ Module Definition**. 
+URL to **ORDS RESTful service module** handling the plug-in operations **create a new document**, **save changes**, **save document as**, **get document information** and **get document content**. The URL must be copied from **SQL Workshop \ RESTful Services \ Module Definition**. 
 
-The plug-in is delivered with the default ORDS RESTful service module named **APEX OFFice Edit**. When using the plug-in ORDS RESTful service, the URL must include suffix `files/` for example `http://www.apexrnd.be/ords181/aoe/aoe/files/`.
+The plug-in is delivered with the default ORDS RESTful service module named **APEX Office Edit**. The URL must include suffix `files/` for example `http://www.apexrnd.be/ords181/aoe/aoe/files/`.
 
 ### Item(s) Containing Primary Key(s) Value(s)
 
@@ -108,11 +110,11 @@ A given APEX page item(s) is (are) used to identify a document to be loaded from
 
 **When use custom table is checked**
 
-Enter the page item containing the document primary key. When an item specified as the primary key is set to `NULL`, the plug-in shows the document creation panel.
+Enter the page item containing the document's primary key. When an item specified as the primary key is set to `NULL`, the plug-in shows the document creation panel.
 
 **When use custom table is not checked**
 
-Enter comma-delimited page items containing primary keys values of a document to be loaded. When any APEX item specified as the primary key is set to `NULL`, the plug-in shows the document creation panel.
+Enter comma-delimited page items containing the primary key(s) value(s) of a document to be loaded. When any APEX item specified as the primary key is set to `NULL`, the plug-in shows the document creation panel.
 
 ### Menu layout
 
@@ -124,8 +126,8 @@ Select the layout of the editor menu to be used, available options are the follo
 
 | Option       | Description                                                  |
 | :----------- | :----------------------------------------------------------- |
-| Classic      | Old-fashioned drop-down menu layout is used to render the editor menu. Hiding menu entries is **possible**. The menu customization can be done using the plug-in attribute **JavaScript Initialization Code**. See help text for the attribute to learn more. |
-| Notebook Bar | Menu layout is modern and user-friendly, menu entries are using icons. Hiding menu entries is **not possible**. |
+| Classic      | An old-fashioned drop-down menu layout is used to render the editor menu. Hiding menu entries is **possible**. The menu customization can be done using the plug-in attribute **JavaScript Initialization Code**. See the help text for the attribute **JavaScript Initialization Code** to learn more. |
+| Notebook Bar | The menu layout is organized as tabs and is user-friendly - menu entries are using icons. Hiding menu entries is **not possible**. |
 
 ### Document Permissions
 
