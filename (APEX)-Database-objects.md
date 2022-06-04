@@ -1,7 +1,7 @@
-The table below describes all database objects that are created after installing the sample application or installing the AOE as standalone plug-in in an existing application. 
+The table below describes all database objects that are created after installing the sample application or installing the AOE as a standalone plug-in in an existing application. 
 
-- column **The plug-in** describes whether object is required for the manual installation
-- column **The sample application** describes whether object is required for the manual installation
+- column **The plug-in** describes whether an object is required for the manual installation
+- column **The sample application** describes whether an object is required for the manual installation
 
 | Object Name                  | Object Type        |                         The plug-in                          |                    The sample application                    | Description                                                  |
 | :--------------------------- | :----------------- | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------- |
