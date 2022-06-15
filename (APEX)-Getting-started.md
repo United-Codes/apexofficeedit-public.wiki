@@ -8,7 +8,7 @@ This section describes the first steps of how to create the plug-in instance imp
 
 1. Create a new empty page
 
-![](../images/docs/get_start_app_create_instance_1.png)
+![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/get_start_app_create_instance_1.png?raw=true)
 
 
 
