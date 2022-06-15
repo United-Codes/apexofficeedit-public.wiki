@@ -83,7 +83,7 @@ The instructions presented below are meant to be the continuation of **Creating 
 
 3. Set **URL** to javascript: 
 
-   `1javascript: apex.event.trigger(document, 'loaddocument', #ID#);`
+   `javascript: apex.event.trigger(document, 'loaddocument', #ID#);`
 
 ![](https://github.com/United-Codes/apexofficeedit-public/blob/main/images/docs/get_start_app_load_doc_3.png?raw=true)
 
