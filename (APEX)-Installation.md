@@ -162,11 +162,11 @@ In order to create the first instance of the AOE please go to the instructions d
 
 9. Go back to the plug-in component settings
 
-10. Replace the attribute **URL to RESTful service module** default value ()`[http://www.apexrnd.be/ords181/aoe/aoe/files/` ) with the value copied in **step 8**  (the attribute **Full URL** of AOE RESTful service module)
+10. Replace the attribute **URL to RESTful service module** default value `http://www.apexrnd.be/ords181/aoe/aoe/files/` with the value copied in **step 8**  (the attribute **Full URL** of AOE RESTful service module)
 
 11. Add suffix `files/`
 
-12. In a new browser tab login to the APEX Office edit portal (accessible by clicking on the login button on the AOE [[website](https://www.apexofficeedit.com/)](https://www.apexofficeedit.com/))
+12. In a new browser tab login to the APEX Office edit portal (accessible by clicking on the login button on the AOE <a href="https://www.apexofficeedit.com/">website</a>)
 
 13. Copy your **API Key** which will be visible next to your current plan under the **Your Cloud Subscriptions** section
 
