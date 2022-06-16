@@ -19,23 +19,39 @@ The plug-in uses the following standard attributes exposed in the APEX page desi
 
 All attributes available as **Component Settings** are listed and described below.
 
+### API Key
+
+| Type | Required | Dependent on |
+| :--- | :------- | :----------- |
+| Text | No       | None         |
+
+Enter the valid API key. The API key is available in the APEX Office Edit portal: `https://www.apexofficeedit.com/ords/uc/r/aoe_portal/`
+
 ### Server-Side URL
 
 | Type | Required | Dependent on |
 | :--- | :------- | :----------- |
 | Text | Yes      | None         |
 
-Specify the URL under which the plug-in server-side files can be accessed. For example, the URL `[https://www.exmaple-domian.com](https://www.exmaple-domian.com/)` will be used to reference the server-side file `https://www.exmaple-domian.com/browser/aoe/cool.html`.
+Specify the URL under which the plug-in server-side files can be accessed. For example, the URL `https://www.exmaple-domian.com/` will be used to reference the server-side file `https://www.exmaple-domian.com//browser/575607fac/cool.html`.
+
+The default value is `https://api.apexofficeedit.com/`
 
 ### URL to RESTful service module
 
 | Type | Required | Dependent on |
 | :--- | :------- | :----------- |
-| Text | Yes      | None         |
+| Text | No       | None         |
 
-URL to **ORDS RESTful service module** handling the plugin operations **create a new document**, **save changes**, **save document as**, **get document information** and **get document content**. The URL must be copied from **SQL Workshop \ RESTful Services \ Module Definition**.
+The valid URL to **ORDS RESTful service module** handling the plug-in operations:
 
-The plug-in is delivered with the default ORDS RESTful service module named **APEX OFFice Edit**. The URL must include the suffix `files/`, for example, `http://www.apexrnd.be/ords181/aoe/aoe/files/`.
+- create a new document, 
+- save changes, 
+- save document as, 
+- get document information, 
+- get document content. 
+
+The plug-in is delivered with the default ORDS RESTful service module named **APEX Office Edit**.  The URL must be copied from **SQL Workshop \ RESTful Services \ Module Definition**. and it must include the suffix `files/` for example `http://www.apexrnd.be/ords181/aoe/aoe/files/`.
 
 ### Default Document Filename
 
@@ -65,6 +81,7 @@ Available options:<br>
 * Open Document Text
 * Open Document Spreadsheet
 * Open Document Presentation
+* Open Document Draw
 
 ### Settings
 
@@ -78,9 +95,10 @@ Available options:
 
 | Option                      | Description                                                  |
 | :-------------------------- | :----------------------------------------------------------- |
-| Override Component Settings | When selected, components settings **Form action** and **REST URL** can be overridden on the region level. |
-| Use Custom Table            | When selected, a custom table storing a document can be defined on the region level. Otherwise **AOE\_FILES\_DEFAULT** table is used. Learn more in **Database Objects**. |
-| Disable printing            | When selected, the end-user can't print the document using browser print functionality - the editor print button is not displayed. Printing is only possible when an APEX application is accessible under the same origin as the plug-in server-side files. Otherwise, printing is not possible - clicking the print button raises a cross-origin JavaScript error. |
+| Disable Editor Messages     | **When selected**<br />only the AOE error messages are being shown as the AOE editor prompt. Messages about successful operations are not shown to the end-user. <br /><br />**When not selected** <br />all messages including success messages are displayed within the AOE editor and the end-user has to close prompts manually. For example when a document has been successfully updated the editor shows the message **Successfully uploaded file**. |
+| Override Component Settings | When selected, the plug-in components settings **Form action** and **REST URL** can be overridden on the region level in the page designer. Otherwise the attributes defined in the plug-in component settings are used by the default. |
+| Use Custom Table            | **When selected**<br/>a developer can specify a table in which documents will be stored<br/><br/>**When not selected**<br/>The default table **AOE_FILES_DEFAULT** is used to store documents. Learn more about the table in **Database Objects**. |
+| Disable printing            | When selected the end-user can't print the document using browser print functionality - the editor print button is not displayed. <br/><br/>Printing should be only enabled when an APEX application implementing the plug-in is in the same origin as the AOE host server files. |
 
 ### Server-Side URL
 
@@ -88,7 +106,9 @@ Available options:
 | :--- | :------- | :---------------------------------------------------- |
 | Text | Yes      | Settings \ Override Component Settings **is checked** |
 
-Specify the URL under which the plug-in server-side files can be accessed. For example, the URL `[https://www.exmaple-domian.com](https://www.exmaple-domian.com/)` will be used to reference the server-side file `https://www.exmaple-domian.com/browser/aoe/cool.html`.
+Specify the URL under which the plug-in server-side files can be accessed. For example, the URL `https://www.exmaple-domian.com/` will be used to reference the server-side file `https://www.exmaple-domian.com//browser/575607fac/cool.html`.
+
+The default value is `https://api.apexofficeedit.com/`
 
 ### URL to RESTful service module
 
@@ -96,9 +116,15 @@ Specify the URL under which the plug-in server-side files can be accessed. For e
 | :--- | :------- | :---------------------------------------------------- |
 | Text | Yes      | Settings \ Override Component Settings **is checked** |
 
-URL to **ORDS RESTful service module** handling the plug-in operations **create a new document**, **save changes**, **save document as**, **get document information** and **get document content**. The URL must be copied from **SQL Workshop \ RESTful Services \ Module Definition**. 
+The valid URL to **ORDS RESTful service module** handling the plug-in operations:
 
-The plug-in is delivered with the default ORDS RESTful service module named **APEX Office Edit**. The URL must include the suffix `files/` for example `http://www.apexrnd.be/ords181/aoe/aoe/files/`.
+- create a new document, 
+- save changes, 
+- save document as, 
+- get document information, 
+- get document content. 
+
+The plug-in is delivered with the default ORDS RESTful service module named **APEX Office Edit**.  The URL must be copied from **SQL Workshop \ RESTful Services \ Module Definition**. and it must include the suffix `files/` for example `http://www.apexrnd.be/ords181/aoe/aoe/files/`.
 
 ### Item(s) Containing Primary Key(s) Value(s)
 
@@ -106,15 +132,15 @@ The plug-in is delivered with the default ORDS RESTful service module named **AP
 | :----------- | :------- | :----------- |
 | Page Item(s) | Yes      | None         |
 
-A given APEX page item(s) is (are) used to identify a document to be loaded from default `AOE_FILES_DEFAULT` or custom table.
+A given APEX page item(s) is (are) used to identify a document to be loaded from the database table. When any APEX item specified as the primary key is set to `NULL`, the plug-in shows the document creation panel.
 
 **When use custom table is checked**
 
-Enter the page item containing the document's primary key. When an item specified as the primary key is set to `NULL`, the plug-in shows the document creation panel.
+Enter comma-delimited page items containing the primary key(s) value(s) of a document to be loaded from a custom table. 
 
 **When use custom table is not checked**
 
-Enter comma-delimited page items containing the primary key(s) value(s) of a document to be loaded. When any APEX item specified as the primary key is set to `NULL`, the plug-in shows the document creation panel.
+Enter the page item containing the document's primary key **AOE_FILES_DEFAULT.ID**. 
 
 ### Menu layout
 
@@ -122,12 +148,12 @@ Enter comma-delimited page items containing the primary key(s) value(s) of a doc
 | :---------- | :------- | :----------- |
 | Select list | Yes      | None         |
 
-Select the layout of the editor menu to be used, available options are the following:
+Select the AOE editor menu layout to be used.
 
 | Option       | Description                                                  |
 | :----------- | :----------------------------------------------------------- |
-| Classic      | An old-fashioned drop-down menu layout is used to render the editor menu. Hiding menu entries is **possible**. The menu customization can be done using the plug-in attribute **JavaScript Initialization Code**. See the help text for the attribute **JavaScript Initialization Code** to learn more. |
-| Notebook Bar | The menu layout is organized as tabs and is user-friendly - menu entries are using icons. Hiding menu entries is **not possible**. |
+| Classic      | An old-fashioned drop-down menu layout is used to render the editor menu. The classic layout supports hidding menu entries. <br/>Hidding menu entries can be set using the the plug-in region attribute **JavaScript Initialization Code**. <br/>To learn more read **Additional Meta Data \ Initialization JavaScript Code \ menuHideItems**. |
+| Notebook Bar | The menu layout is organized as tabs and menu entries are displayed along with corresponding icons. <br /><br />The notebook bar doesn't support hidding menu entries. |
 
 ### Document Permissions
 
@@ -135,12 +161,13 @@ Select the layout of the editor menu to be used, available options are the follo
 | :---------- | :------- | :----------- |
 | Select list | Yes      | None         |
 
-Available options:
+Available options include:
 
-* Everyone can read and edit
+* Everyone can read and edit 
 * Only the author can read and edit
 * Everyone can read but the author can edit
-* Custom function returning document permissions - when selected, the PL/SQL function is used to return document permission. See the attribute **Function Returning Document Permissions** for more details.
+* Custom function returning document permissions - when selected, the PL/SQL function is used to return document permission. 
+  See the attribute **Function Returning Document Permissions** to learn more.
 
 ### Function Returning Document Permissions
 
@@ -148,11 +175,11 @@ Available options:
 | :--- | :------- | :----------------------------------------------------------- |
 | Text | Yes      | Document Permissions \ Custom function returning document permissions **is selected** |
 
-Specify PL/SQL function name returning document permission for the end-user and document ID(s). The given function must be:
+Specify PL/SQL function name returning the end-user permission for the document specified by the function argument`p_file_id`. The given function must be:
 
 * accessible in the context of the given ORDS RESTful service module
-* accepting defined arguments
-* returning `VARCHAR2` string containing document permissions to **read**, **update**, **save as a new file** and **print** a document
+* accepting specified arguments
+* returning `VARCHAR2` string containing the end-user permissions to **read**, **update**, **save as a new file** and **print** the document
 
 The function specification is the following:
 
@@ -186,11 +213,11 @@ The returned value from the function must be following the pattern `X:Y:Z:P` whe
 
 *   **P** is permission to **print document from browser**.
 
-Allowed values are **0** and **1**, where
+Allowed values are `0` and `1`, where
 
-*   **0** is **permission denied**,
+*   `0` is **permission denied**,
 
-*   **1** is **permission granted**.
+*   `1` is **permission granted**.
 
 ### On Document Read Callback
 
@@ -506,7 +533,7 @@ A column name which type is `VARCHAR2` and is meant to store a document's owner 
 
 # Additional Meta Data
 
-## Has "Initialization JavaScript Code" Attribute
+## Initialization JavaScript Code
 
 The attribute value must be an anonymous function accepting only one parameter which is a JSON object containing all plug-in options rendered from the plug-in package on page load. The function must return this JSON object to initialize the plug-in. Specified object properties can be used to customize the plug-in UI and logging in the application debug mode enabled.
 
@@ -713,50 +740,21 @@ The event is triggered along with the data described in the table below.
 
 Some parts of the APEX Office Edit can be translated using **Oracle APEX Translation Texts**. 
 
-| Translation Code                                 | Translation default text                                     |
-| ------------------------------------------------ | ------------------------------------------------------------ |
-| UC_AOE_DIALOG_SAVE_BUTTON_CANCEL                 | Cancel                                                       |
-| UC_AOE_DIALOG_SAVE_BUTTON_SAVE_AS                | Save as                                                      |
-| UC_AOE_DIALOG_SAVE_ITEM_FILENAME_LABEL           | Filename                                                     |
-| UC_AOE_DIALOG_SAVE_TITLE_SAVE_AS                 | Save as a new document                                       |
-| UC_AOE_MASK_ACT_CREATING_A_FILE                  | Creating a new document                                      |
-| UC_AOE_MASK_ACT_FILE_CREATED                     | A new document has been created                              |
-| UC_AOE_MASK_ACT_FILE_SAVED_LOAD                  | Loading saved document                                       |
-| UC_AOE_MASK_ACT_INIT_AS_SAVE                     | Saving document as a new document                            |
-| UC_AOE_MASK_ACT_INIT_SAVE                        | Saving a document in progress                                |
-| UC_AOE_MASK_ACT_REFRESHING                       | Refreshing                                                   |
-| UC_AOE_MASK_AOE_INIT                             | Initializing APEX Office Edit                                |
-| UC_AOE_MASK_BTN_CLOSE                            | Close                                                        |
-| UC_AOE_MASK_BTN_NEW_FILE_PANEL                   | Create a new file                                            |
-| UC_AOE_MASK_BTN_REFRESH                          | Refresh                                                      |
-| UC_AOE_MASK_MSG_FILE_LOADED                      | Document loaded                                              |
-| UC_AOE_MASK_MSG_FRAME_READY                      | Frame ready                                                  |
-| UC_AOE_MASK_MSG_IFRAME_LOADED                    | Iframe loaded                                                |
-| UC_AOE_NEW_DOCUMENT_BACK_TO_EDIT                 | Get back to the currently opened document                    |
-| UC_AOE_NEW_FILE_BTN_HINT                         | Create a new document                                        |
-| UC_AOE_NEW_FILE_BTN_LABEL                        | Create a new document                                        |
-| UC_AOE_NEW_FILE_TYPE_TITLE_DOCX                  | Microsoft Word                                               |
-| UC_AOE_NEW_FILE_TYPE_TITLE_ODP                   | Open Document Presentation                                   |
-| UC_AOE_NEW_FILE_TYPE_TITLE_ODS                   | Open Document Spreadsheet                                    |
-| UC_AOE_NEW_FILE_TYPE_TITLE_ODT                   | Open Document Text                                           |
-| UC_AOE_NEW_FILE_TYPE_TITLE_PPTX                  | Microsoft PowerPoint                                         |
-| UC_AOE_NEW_FILE_TYPE_TITLE_XLSX                  | Microsoft Excel                                              |
-| UC_AOE_READONLY_PROMPT_MESSAGE                   | Load a document to preview it.                               |
-| UC_AOE_REST_ACCESS_TOKEN_INVALID                 | The invalid access token.                                    |
-| UC_AOE_REST_ATTR_INVALID_CFG                     | The plug-in configuration is invalid.                        |
-| UC_AOE_REST_FILE_NOT_FOUND                       | Requested document not found.                                |
-| UC_AOE_REST_FILE_NOT_TYPE_NOT_ALLOWED            | Document type is not allowed.                                |
-| UC_AOE_REST_NOT_RECOGNIZED_HTTP_STATUS           | Not handled HTTP status code. Contact the application administrator. |
-| UC_AOE_REST_OTHER_PLSQL_ERROR                    | An unexpected error was raised. Contact the application administrator. |
-| UC_AOE_REST_SAVEAS_INV_REQ_HEAD_FILENAMES        | Malformed request header (filenames)                         |
-| UC_AOE_REST_SAVEAS_INV_REQ_HEAD_MISSING_FILENAME | Malformed request header (missing filename)                  |
-| UC_AOE_REST_SAVEAS_INV_REQ_HEAD_PUT_RELATIVE     | Malformed request header (PUT_RELATIVE).                     |
-| UC_AOE_REST_SCOPE_DOC_CONTENT                    | Fetching document contents failed.                           |
-| UC_AOE_REST_SCOPE_DOC_META                       | Fetching document meta-data failed.                          |
-| UC_AOE_REST_SCOPE_SAVEAS_FAIL                    | Saving document as copy failed.                              |
-| UC_AOE_REST_SCOPE_UPDATE_FAIL                    | Updating document contents failed.                           |
-| UC_AOE_REST_UNKNOWN_UC_MESSAGE_STATUS            | Not handled plug-in message status.<br/>Contact application  administrator |
-| UC_AOE_REST_UPDATE_OK                            | Document saved successfully                                  |
-| UC_AOE_REST_UPDATE_STATUS_409                    | Malformed last update time.                                  |
-| UC_AOE_REST_USER_CANT_READ_FILE                  | The user is not permitted to read the document.              |
-| UC_AOE_VALIDATION_FILENAME_NOT_SET               | Filename is required                                         |
+| ranslation Code                        | Translation default text                                     |
+| -------------------------------------- | ------------------------------------------------------------ |
+| UC_AOE_CONFIRM_CREATE_NEW_NOT_SAVED    | The current document is not saved. Creating a  new document will discard changes in the current document. \n\nDo you want to  continue? |
+| UC_AOE_DIALOG_SAVE_BUTTON_CANCEL       | Cancel                                                       |
+| UC_AOE_DIALOG_SAVE_BUTTON_SAVE_AS      | Save as                                                      |
+| UC_AOE_DIALOG_SAVE_ITEM_FILENAME_LABEL | Filename                                                     |
+| UC_AOE_DIALOG_SAVE_TITLE_SAVE_AS       | Save as a new document                                       |
+| UC_AOE_DIALOG_SAVE_VAL_FILENAME_NOTSET | Filename is required                                         |
+| UC_AOE_MASK_BTN_CLOSE                  | Close                                                        |
+| UC_AOE_MASK_BTN_NEW_FILE_PANEL         | Create a new file                                            |
+| UC_AOE_MASK_BTN_REFRESH                | Refresh                                                      |
+| UC_AOE_MASK_BTN_REINIT_CANCEL          | Cancel                                                       |
+| UC_AOE_NEW_DOC_BACK_TO_EDIT            | Get back to the currently opened document                    |
+| UC_AOE_NEW_DOC_BTN_HINT                | Create a new document                                        |
+| UC_AOE_NEW_DOC_BTN_LABEL               | Create a new document                                        |
+| UC_AOE_NEW_DOC_GOBACK                  | Go back to open document                                     |
+| UC_AOE_READONLY_MESSAGE                | Load a document to preview it.                               |
+| UC_AOE_REST_UPDATE_OK                  | Document saved successfully                                  |
